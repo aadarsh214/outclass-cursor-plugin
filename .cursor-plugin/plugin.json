@@ -1,0 +1,23 @@
+{
+  "name": "outclass",
+  "displayName": "Outclass",
+  "version": "0.1.0",
+  "description": "Create high-fidelity app and web interfaces with Outclass design skills and MCP integration. Refine multi-screen designs and export editable designs to Figma.",
+  "author": {
+    "name": "Outclass",
+    "email": "aadarsh@outclass.design"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "ui-design",
+    "ux-design",
+    "frontend-design",
+    "app-design",
+    "web-design",
+    "figma",
+    "design-system",
+    "mcp",
+    "anti-ai-slop"
+  ],
+  "logo": "assets/logo.svg"
+}
