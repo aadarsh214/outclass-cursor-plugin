@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const read = (file) => readFileSync(resolve(root,file),'utf8');
+const manifest = JSON.parse(read('.cursor-plugin/plugin.json'));
+assert.match(manifest.name,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+assert.match(manifest.version,/^\d+\.\d+\.\d+$/);
+for(const key of ['displayName','description','author','license','keywords','logo']) assert.ok(manifest[key],key);
+assert.ok(existsSync(resolve(root,manifest.logo)),'Logo missing');
+const config=JSON.parse(read('.mcp.json'));
+assert.equal(config.mcpServers.outclass.type,'http');
+assert.equal(config.mcpServers.outclass.url,'https://outclass.design/mcp');
+const skill=read('skills/outclass-design/SKILL.md');
+assert.match(skill,/^---\r?\nname: outclass-design\r?\ndescription: .+\r?\n---/);
+console.log('PASS: manifest, MCP config, logo path, and skill frontmatter.');
+console.log('Release review still required: official logo, canonical skill, license, and live Cursor/MCP testing.');
