@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "outclass": {
+      "type": "http",
+      "url": "https://outclass.design/mcp"
+    }
+  }
+}
